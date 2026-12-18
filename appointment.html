@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Appointment Booking</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eaf2f8;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #bbb;
+        }
+
+        h1,
+        h2 {
+            text-align: center;
+            color: #1565c0;
+        }
+
+        input,
+        select {
+            width: 95%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            background: #1565c0;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+
+        th,
+        td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background: #1565c0;
+            color: white;
+        }
+
+        .delete {
+            background: red;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            background: green;
+            color: white;
+            padding: 10px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Hospital Management System</h1>
+
+        <h2>Appointment Booking</h2>
+
+        <form action="/book_appointment" method="POST">
+
+            <label>Patient Name:</label>
+            <input type="text" name="patient_name" placeholder="Enter Patient Name" required>
+
+            <label>Select Doctor:</label>
+
+            <select name="doctor_name" required>
+                <option value="">Select Doctor</option>
+                <option value="Dr. Ravi">Dr. Ravi - Cardiologist</option>
+                <option value="Dr. Priya">Dr. Priya - Dentist</option>
+                <option value="Dr. Kumar">Dr. Kumar - Neurologist</option>
+            </select>
+
+            <label>Appointment Date:</label>
+            <input type="date" name="appointment_date" required>
+
+            <label>Appointment Time:</label>
+            <input type="time" name="appointment_time" required>
+
+            <button type="submit">Book Appointment</button>
+
+        </form>
+
+        <h2>Appointment Details</h2>
+
+        <table>
+
+            <tr>
+                <th>ID</th>
+                <th>Patient Name</th>
+                <th>Doctor Name</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Action</th>
+            </tr>
+
+            {% for appointment in appointments %}
+
+            <tr>
+                <td>{{ appointment['id'] }}</td>
+                <td>{{ appointment['patient_name'] }}</td>
+                <td>{{ appointment['doctor_name'] }}</td>
+                <td>{{ appointment['appointment_date'] }}</td>
+                <td>{{ appointment['appointment_time'] }}</td>
+
+                <td>
+                    <form action="/delete_appointment" method="POST">
+
+                        <input type="hidden" name="appointment_id" value="{{ appointment['id'] }}">
+
+                        <button type="submit" class="delete">
+                            Delete
+                        </button>
+
+                    </form>
+                </td>
+            </tr>
+
+            {% else %}
+
+            <tr>
+                <td colspan="6">No Appointments Found</td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+        <a href="/" class="back">Back to Patients</a>
+
+    </div>
+
+</body>
+
+</html>

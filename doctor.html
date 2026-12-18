@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Doctor Management</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eaf2f8;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px #ccc;
+        }
+
+        h1,
+        h2 {
+            text-align: center;
+            color: #1565c0;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input {
+            width: 95%;
+            padding: 12px;
+            margin: 10px 0 18px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            background: #1565c0;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0d47a1;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+
+        th,
+        td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: center;
+        }
+
+        th {
+            background: #1565c0;
+            color: white;
+        }
+
+        .delete {
+            background: red;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 25px;
+            background: green;
+            color: white;
+            padding: 12px 18px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Hospital Management System</h1>
+
+        <h2>Doctor Registration</h2>
+
+        <form action="/add_doctor" method="POST">
+
+            <label>Doctor Name:</label>
+            <input type="text" name="name" placeholder="Enter Doctor Name" required>
+
+            <label>Specialization:</label>
+            <input type="text" name="specialization" placeholder="Example: Cardiologist, Dentist" required>
+
+            <label>Phone Number:</label>
+            <input type="tel" name="phone" placeholder="Enter Phone Number" required>
+
+            <button type="submit">Add Doctor</button>
+
+        </form>
+
+        <h2>Doctor Details</h2>
+
+        <table>
+
+            <tr>
+                <th>ID</th>
+                <th>Doctor Name</th>
+                <th>Specialization</th>
+                <th>Phone Number</th>
+                <th>Action</th>
+            </tr>
+
+            {% for doctor in doctors %}
+
+            <tr>
+                <td>{{ doctor['id'] }}</td>
+
+                <td>{{ doctor['name'] }}</td>
+
+                <td>{{ doctor['specialization'] }}</td>
+
+                <td>{{ doctor['phone'] }}</td>
+
+                <td>
+                    <form action="/delete_doctor" method="POST">
+
+                        <input type="hidden" name="doctor_id" value="{{ doctor['id'] }}">
+
+                        <button type="submit" class="delete">
+                            Delete
+                        </button>
+
+                    </form>
+                </td>
+            </tr>
+
+            {% endfor %}
+
+            {% if not doctors %}
+            <tr>
+                <td colspan="5">No Doctors Registered</td>
+            </tr>
+            {% endif %}
+
+        </table>
+
+        <a href="/" class="back">Back to Home</a>
+
+    </div>
+
+</body>
+
+</html>
